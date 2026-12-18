@@ -53,7 +53,7 @@ ms:['Bahasa Melayu','Kanak-kanak|Anjing|Nombor|Huruf|Ikan|Buku|Gajah|Burung hant
 vi:['Tiếng Việt','Trẻ em|Chó|Số|Chữ cái|Cá|Sách|Voi|Cú|Chợ|Đêm|Cửa|Ô|Đầu gối|Dao|Đồng hồ|Hoa|Ếch|Trống|Bóng|Mẹ|Thỏ|Nước|Mặt trăng|Lợn|Cây|Cà ri|Nhà','Bài học|Quay lại|Tiếp theo|Luyện viết|Dùng ngón tay tô theo chữ.|Xóa|Chọn chữ cái đúng|Chính xác!|Thử lại|Bảng chữ cái|Nghe|Viết|Đố vui|Tiến độ|Thành tích|Học một chút mỗi ngày|Ngôi sao đầu tiên|Đồng|Bạc|Vàng']};
 const vowelForms=['','ာ','ိ','ီ','ု','ူ','ေ','ဲ','ော','ော်','ို','ံ'];
 const vowelNames=['a','a (long)','i','i (long)','u','u (long)','e','è','aw','aw','o','an'];
-const vowels=vowelForms.flatMap((f,n)=>['အ','က','ခ','ဂ'].map(c=>[c+f,c+f,'🔤',3,n]));
+const vowels=vowelForms.flatMap((f,n)=>['အ','က','ခ','ဂ'].map(c=>{const syllable=c+(['ခ','ဂ'].includes(c)?f.replace('ာ','ါ'):f);return [syllable,syllable,'🔤',3,n]}));
 const numbers=Array.from({length:10},(_,n)=>[String.fromCharCode(0x1040+n),['သုည','တစ်','နှစ်','သုံး','လေး','ငါး','ခြောက်','ခုနစ်','ရှစ်','ကိုး'][n],'🔢',2]);
 const vocabulary=alphabet.filter(r=>r[3]!=='3').map(r=>[r[1],r[1],r[2],r[3]]);
 const groups=[alphabet,vowels,numbers,vocabulary];let level=0,rows=alphabet;
